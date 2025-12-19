@@ -16,6 +16,8 @@ function calculateUVIndex(solarRadiation: number, hour: number): number {
   return uvIndex;
 }
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000').replace(/\/+$/, '')
+
 export async function fetchWeatherData(location: Location): Promise<WeatherData> {
   try {
     if (!location || !location.name) {
@@ -23,7 +25,7 @@ export async function fetchWeatherData(location: Location): Promise<WeatherData>
     }
 
     console.log('Fetching weather for:', location.name);
-    const response = await fetch(`http://localhost:8000/api/weather/forecast/${encodeURIComponent(location.name)}`);
+    const response = await fetch(`${API_BASE_URL}/api/weather/forecast/${encodeURIComponent(location.name)}`);
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
